@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер личных финансов</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Менеджер личных финансов</h1>
+
+        <div class="balance-box">
+            <h2>Баланс: <span id="balance">0</span> ₸</h2>
+        </div>
+
+        <button class="btn" id="addBtn">Добавить операцию</button>
+
+        <h3>Категории</h3>
+        <div id="categoryList"></div>
+        <input type="text" id="newCategory" placeholder="Новая категория">
+        <button class="btn small" onclick="addCategory()">Добавить категорию</button>
+
+        <h3>История операций</h3>
+        <div id="history"></div>
+<button class="btn small" onclick="clearHistory()">Очистить историю</button>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Новая операция</h2>
+            <label>Тип:</label>
+            <select id="type">
+                <option value="income">Доход</option>
+                <option value="expense">Расход</option>
+            </select>
+
+            <label>Сумма:</label>
+            <input type="number" id="amount">
+
+            <label>Категория:</label>
+            <select id="categorySelect"></select>
+
+            <label>Дата:</label>
+            <input type="date" id="date">
+
+            <label>Комментарий:</label>
+            <input type="text" id="description">
+
+            <button class="btn" onclick="saveTransaction()">Сохранить</button>
+            <button class="btn small" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
